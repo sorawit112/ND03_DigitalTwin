@@ -1,0 +1,47 @@
+```mermaid
+flowchart TD
+ subgraph s1["Manufacturing Zone-Level 3"]
+        MES["MES-Manufacturing 
+             Execution System"]
+        SCADA["SCADA.HMI Servers"]
+        ENG["Engineering Workstations"]
+        DATA["Manufacturing Database"]
+        AI["AI Servers"]
+  end
+ subgraph S5["AMR Robot"]
+        Edge["Edge Controller"]
+        Motors["Motors"]
+        Camera["Camera"]
+        Lidar["Lidar"]
+        RIO["I/O Devices"]
+        Safety["Safety Devices"]
+  end
+ subgraph s2["Cell/Area Zone-Level 2"]
+        PLC1["PLC/Convtroller1"]
+        PLC2["PLC/Convtroller2"]
+        HMI["Local HMI"]
+        INV["Variable Frequency Drivers"]
+        FLEET["Fleet Manager"]
+  end
+ subgraph S3["Safety Zone"]
+        EMER["Emergency Stop Systems"]
+        SIS["Safety Instrumented System - SIS"]
+  end
+ subgraph S4["Process Zone - Level 1 and 0"]
+        Sensors["Sensors"]
+        Actuators["Actuators"]
+        IO["I/O Devices"]
+        FD["Field Devices"]
+  end
+    FLEET --> LSLR["Local AMR Industrial Switch"]
+    LSLR --> Edge & Motors & Camera & Lidar & RIO & Safety
+    ISL3["Industrial Switch L3"] --> MES & SCADA & ENG & DATA & AI
+    MES -- Conduit 6:Manufacturing to Cell --> ISL2["Idustrial Switch L2"]
+    SCADA --> ISL2
+    ISL2 --> PLC1 & PLC2 & HMI & INV & FLEET
+    PLC1 -- Conduit 7:Cell to Process --> ISL1["Idustrial Switch L1/0"]
+    PLC1 -- Dedicated Safety Network --> SIS
+    SIS --> EMER
+    ISL1 --> Sensors & Actuators & IO & FD
+    AI -- Manufacturing to Cell AMR --> LSLR
+```
